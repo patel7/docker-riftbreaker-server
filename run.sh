@@ -4,11 +4,16 @@ SERVER_DIR="/opt/serverfiles"
 SERVER_BIN="bin/DedicatedServer.exe"
 STEAMCMD_DIR="/opt/steamcmd"
 
+export WINEPREFIX=/opt/serverfiles/.wine
+export WINEARCH=win64
+export WINEPATH=/opt/serverfiles
+
 if [ ! -f ${STEAMCMD_DIR}/steamcmd.sh ]; then
     echo "SteamCMD not found! Downloading..."
-    wget -q -O ${STEAMCMD_DIR}/steamcmd_linux.tar.gz http://media.steampowered.com/client/steamcmd_linux.tar.gz 
-    tar --directory ${STEAMCMD_DIR} -xvzf ${STEAMCMD_DIR}/steamcmd_linux.tar.gz
-    rm ${STEAMCMD_DIR}/steamcmd_linux.tar.gz
+    curl -s http://media.steampowered.com/installer/steamcmd_linux.tar.gz | tar -v -C ${STEAMCMD_DIR} -zx
+    # wget -q -O ${STEAMCMD_DIR}/steamcmd_linux.tar.gz http://media.steampowered.com/client/steamcmd_linux.tar.gz 
+    # tar --directory ${STEAMCMD_DIR} -xvzf ${STEAMCMD_DIR}/steamcmd_linux.tar.gz
+    # rm ${STEAMCMD_DIR}/steamcmd_linux.tar.gz
 fi
 
 # chown -R ${UID}:${GID} /opt/steamcmd
@@ -72,7 +77,7 @@ else
     echo "Existing Wine prefix found, using..."
 fi
 
-Run the dedicated server through Wine
+# Run the dedicated server through Wine
 exec wine "${SERVER_BIN}" \
     cli=1 \
     config=config.cfg \
