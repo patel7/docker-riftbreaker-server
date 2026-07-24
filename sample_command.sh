@@ -1,0 +1,1 @@
+sudo docker run -v ./steamcmd:/serverdata/steamcmd -v ./serverfiles:/serverdata/serverfiles -p 27015:27015/udp -p 27016:27016/udp firstattempt
